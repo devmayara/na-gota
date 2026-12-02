@@ -4,12 +4,14 @@ import Link from "next/link";
 import {
   ArrowRight,
   ArrowUpRight,
+  ChevronDown,
   Fuel,
   MapPin,
   Route,
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { landingFaqs } from "@/lib/landing-content";
 
 const steps = [
   {
@@ -47,14 +49,15 @@ export function LandingPage() {
               Viagem leve. Conta clara.
             </p>
             <h1 className="font-heading text-[clamp(3rem,6.6vw,4.75rem)] leading-[0.98] font-semibold tracking-[-0.06em] text-balance">
-              O custo da viagem.
+              Calcule o custo da viagem
               <span className="mt-1 block text-primary-500 dark:text-secondary-300">
-                Sem mistério.
+                e divida por pessoa.
               </span>
             </h1>
             <p className="mt-6 max-w-md text-base leading-relaxed text-neutral-600 dark:text-neutral-300 sm:text-lg">
-              Calcule o combustível da rota, divida o valor por passageiro e
-              consulte tudo de novo quando precisar.
+              Estime o gasto de combustível com a distância, o consumo do
+              veículo e o preço por litro. Veja o total e quanto cada passageiro
+              paga.
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               <Button
@@ -239,6 +242,36 @@ export function LandingPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section
+        id="duvidas"
+        className="border-t border-border bg-background px-4 py-14 md:px-6 md:py-20"
+      >
+        <div className="mx-auto max-w-3xl">
+          <p className="mb-3 text-[11px] font-semibold tracking-[0.18em] text-primary-500 uppercase dark:text-secondary-300">
+            Dúvidas frequentes
+          </p>
+          <h2 className="mb-8 font-heading text-3xl leading-tight font-semibold tracking-[-0.04em] text-foreground text-balance sm:text-4xl">
+            Entenda o cálculo antes de pegar a estrada.
+          </h2>
+          <div className="divide-y divide-border border-y border-border">
+            {landingFaqs.map(({ question, answer }) => (
+              <details key={question} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-heading text-base font-semibold text-foreground marker:hidden sm:text-lg">
+                  <span>{question}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="size-4 shrink-0 transition-transform group-open:rotate-180"
+                  />
+                </summary>
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                  {answer}
+                </p>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
     </div>

@@ -2,9 +2,13 @@ import type { Metadata } from "next";
 import { HistoryPage } from "@/components/pages/history-page";
 
 export const metadata: Metadata = {
-  title: "Histórico de Viagens | Calcula Custo",
+  title: "Histórico de viagens | NaGota",
   description:
-    "Acompanhe os cálculos de custo de viagem salvos nesta sessão.",
+    "Consulte o histórico de cálculos de custo de viagem salvo no seu navegador.",
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function HistoricoPage() {

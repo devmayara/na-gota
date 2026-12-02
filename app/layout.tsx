@@ -16,11 +16,22 @@ const urbanist = Urbanist({
 });
 
 export const metadata: Metadata = {
-  title: "NaGota — Calcula Custo de Viagem",
+  metadataBase: new URL("https://na-gota.vercel.app"),
+  title: "NaGota | Calculadora de custo de viagem e combustível",
   description:
-    "Calcule o custo de combustível das suas viagens e acompanhe a manutenção do veículo.",
+    "Estime o gasto de combustível da sua viagem, calcule o custo total e divida por passageiro. Use a rota ou informe a distância manualmente.",
   applicationName: "NaGota",
   manifest: "/site.webmanifest",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   icons: {
     icon: [
       { url: "/brand/favicon-32x32.png", sizes: "32x32", type: "image/png" },
